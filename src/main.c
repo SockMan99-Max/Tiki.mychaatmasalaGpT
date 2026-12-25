@@ -9,7 +9,7 @@ typedef struct { float x, y, stamina; } Player;
 int main(void) {
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
     vita2d_init();
-    vita2d_pgf *font = vita2d_pgf_load_default();
+    vita2d_pgf *font = vita2d_load_default_pgf();
     Player player = {270.0f, 430.0f, 100.0f};
     SceCtrlData pad;
     int running = 1;
@@ -53,7 +53,7 @@ int main(void) {
         vita2d_swap_buffers();
         sceDisplayWaitVblankStart();
     }
-    if (font) vita2d_pgf_free(font);
+    if (font) vita2d_free_pgf(font);
     vita2d_fini();
     return 0;
 }

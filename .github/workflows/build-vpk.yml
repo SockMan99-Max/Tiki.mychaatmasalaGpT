@@ -1,0 +1,38 @@
+name: Build PS Vita VPK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install libvita2d
+        run: |
+          if command -v vdpm >/dev/null 2>&1; then
+            vdpm install libvita2d
+          else
+            echo "vdpm is unavailable in this container" >&2
+            exit 1
+          fi
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile VPK
+        run: cmake --build build --parallel 2
+
+      - name: Upload VPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: forbidden-land-vita-vpk
+          path: build/*.vpk
+          if-no-files-found: error
+          retention-days: 14

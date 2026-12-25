@@ -9,7 +9,7 @@ typedef struct { float x, y, stamina; } Player;
 int main(void) {
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
     vita2d_init();
-    vita2d_font *font = vita2d_font_load_default();
+    vita2d_pgf *font = vita2d_pgf_load_default();
     Player player = {270.0f, 430.0f, 100.0f};
     SceCtrlData pad;
     int running = 1;
@@ -42,10 +42,10 @@ int main(void) {
         vita2d_draw_rectangle(360,175,240,10,RGBA8(145,130,103,255));
         vita2d_draw_rectangle((int)player.x,(int)player.y,18,30,RGBA8(220,211,180,255));
         if (font) {
-            vita2d_font_draw_text(font,24,34,RGBA8(245,245,235,255),1.0f,"COLOSSUS: THE FORBIDDEN LAND");
-            vita2d_font_draw_text(font,24,64,RGBA8(220,220,210,255),0.8f,"Original homebrew prototype");
-            vita2d_font_draw_text(font,24,510,RGBA8(230,230,220,255),0.8f,"LEFT STICK: MOVE   CROSS: CLIMB   START: QUIT");
-            vita2d_font_draw_text(font,740,20,RGBA8(245,245,235,255),0.7f,"STAMINA");
+            vita2d_pgf_draw_text(font,24,34,RGBA8(245,245,235,255),1.0f,"COLOSSUS: THE FORBIDDEN LAND");
+            vita2d_pgf_draw_text(font,24,64,RGBA8(220,220,210,255),0.8f,"Original homebrew prototype");
+            vita2d_pgf_draw_text(font,24,510,RGBA8(230,230,220,255),0.8f,"LEFT STICK: MOVE   CROSS: CLIMB   START: QUIT");
+            vita2d_pgf_draw_text(font,740,20,RGBA8(245,245,235,255),0.7f,"STAMINA");
         }
         vita2d_draw_rectangle(740,28,190,18,RGBA8(55,55,55,255));
         vita2d_draw_rectangle(740,28,(int)(190.0f*player.stamina/100.0f),18,RGBA8(105,190,130,255));
@@ -53,6 +53,7 @@ int main(void) {
         vita2d_swap_buffers();
         sceDisplayWaitVblankStart();
     }
+    if (font) vita2d_pgf_free(font);
     vita2d_fini();
     return 0;
 }
